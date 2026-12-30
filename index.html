@@ -5723,9 +5723,13 @@ function drawMap(){drawG2();
   if(!H||!G)return;const big=mm.classList.contains('big'),r=mm.getBoundingClientRect();if(!r.width)return;const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(mm.width!==w||mm.height!==h){mm.width=w;mm.height=h;MT=null}
   if(!MT||MT.id!==H.id||MT.p!==H.pin){MT=mapT(w,h);MT.id=H.id;MT.p=H.pin}const x=m2;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);x.save();x.setTransform(MT.k*MT.c,MT.k*MT.s,-MT.k*MT.s,MT.k*MT.c,MT.ox,MT.oy);x.imageSmoothingEnabled=true;x.drawImage(MI,H.X0,H.Z0,H.nx*H.c,H.ny*H.c);x.restore();
   const f=dpr*(big?1.5:1);edges(x,MT,f);if(preview&&!G.putt){x.strokeStyle='#fff';x.lineWidth=1.6*f;x.beginPath();preview.p.forEach((q,i)=>{if(i%4&&i<preview.p.length-1)return;const a=MT.to(q[0],q[2]);i?x.lineTo(...a):x.moveTo(...a)});x.stroke();const e=preview.p[preview.p.length-1],a=MT.to(e[0],e[2]);x.beginPath();x.arc(...a,4*f,0,7);x.stroke()}
-  const dot=(p,c,s)=>{const a=MT.to(...p);x.fillStyle=c;x.strokeStyle='#10241c';x.lineWidth=f;x.beginPath();x.arc(...a,s*f,0,7);x.fill();x.stroke()};dot(H.pin,'#ff4b2b',3.4);const b=G.state==='fly'&&G.cur?[G.cur[0],G.cur[2]]:G.pos;dot(b,'#fff',3.4)}
+  marks(x,w,f,big);const dot=(p,c,s)=>{const a=MT.to(...p);x.fillStyle=c;x.strokeStyle='#10241c';x.lineWidth=f;x.beginPath();x.arc(...a,s*f,0,7);x.fill();x.stroke()};dot(H.pin,'#ff4b2b',3.4);const b=G.state==='fly'&&G.cur?[G.cur[0],G.cur[2]]:G.pos;dot(b,'#fff',3.4)}
 mm.addEventListener('click',ev=>{if(!G||G.state!=='aim')return;if(G.putt){mm.classList.toggle('big');drawMap();return}if(!mm.classList.contains('big')){mm.classList.add('big');MT=null;drawMap();$('tip').textContent='지도에서 보낼 곳을 누르면 그쪽으로 조준합니다';return}
   const r=mm.getBoundingClientRect(),q=MT.inv((ev.clientX-r.left)*dpr,(ev.clientY-r.top)*dpr);G.dir=dirTo(q);closeMap();aimChanged()});
+// 플레이 중 홀맵의 거리 눈금: 그린 중앙까지 100, 200, 300, 400m (커진 지도는 150m도). 파3은 50, 100
+function marks(x,w,f,big){const L=[H.d.t[P.tee],...H.way.filter(p=>dist(p,H.gc)>8),H.gc],fs=(big?14:10.5)*dpr,M=H.g.par===3?[50,100,150]:big?[100,150,200,300,400]:[100,200,300,400];let s=0;x.font=`${fs}px DHs,sans-serif`;x.textBaseline='middle';x.textAlign='left';x.lineJoin='round';
+  for(let i=L.length-1;i>0;i--){const a=L[i],b=L[i-1],l=dist(a,b);for(const m of M)if(m>s&&m<=s+l){const t=(m-s)/l,n=[-(b[1]-a[1])/l*13,(b[0]-a[0])/l*13],p=[mix(a[0],b[0],t),mix(a[1],b[1],t)],A=MT.to(p[0]+n[0],p[1]+n[1]),B=MT.to(p[0]-n[0],p[1]-n[1]),R=A[0]>B[0]?A:B,Q=R===A?B:A,T=big?m+'m':''+m,tw=x.measureText(T).width,g=3*dpr;
+    x.strokeStyle='#fff';x.lineWidth=(big?2:1.4)*dpr;x.beginPath();x.moveTo(...A);x.lineTo(...B);x.stroke();const X=R[0]+g+tw<w-2*dpr?R[0]+g:Q[0]-g-tw>2*dpr?Q[0]-g-tw:w-tw-2*dpr;x.lineWidth=2.6*dpr;x.strokeStyle='#04102a';x.strokeText(T,X,R[1]);x.fillStyle='#fff';x.fillText(T,X,R[1])}s+=l}}
 function closeMap(){mm.classList.remove('big');MT=null;hud()}
 function aimChanged(){preview=null;camAim();hud()}
 // ---------- 이펙트 (임팩트 섬광, 잔디 파편, 물보라, 색종이) ----------
