@@ -103,7 +103,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--gold);margin:0}input
  <div class="f"><span>티</span><div class="seg"><button data-k="tee" data-v="0"><i style="background:#1b1b1b"></i>블랙</button><button data-k="tee" data-v="1"><i style="background:#2450e0"></i>블루</button><button data-k="tee" data-v="2"><i style="background:#fff"></i>화이트</button><button data-k="tee" data-v="3"><i style="background:#ffd21f"></i>옐로</button><button data-k="tee" data-v="4"><i style="background:#e5251f"></i>레드</button></div></div>
  </div><div><canvas id="range" role="img" aria-label="위에서 본 내 구질"></canvas><div id="p-cl"></div><p style="font-size:14px;margin:8px 0 0">7번 아이언 거리를 바꾸면 다른 클럽은 10m 간격으로 자동으로 맞춰집니다.</p></div></div>
  <div class="go"><button id="s-a" class="main">18홀 전체 플레이</button><button id="s-e">EAST 9홀</button><button id="s-w">WEST 9홀</button><button id="s-p">홀 골라 연습</button></div><button class="link" id="s-b">처음으로</button><p style="font-size:13px;margin:4px">홀 모양과 전장은 블루원 상주 코스맵 기준이고, 고저차는 위성 자료, 그린 경사는 코스 안내문을 바탕으로 만든 근사값입니다. 위치 자료 © OpenStreetMap 기여자, 고도 자료 Copernicus DEM.</p></div></section>
-<section class="screen sheet" id="pick" hidden><div><h2>연습할 홀</h2><b>EAST</b><div class="holes" id="pk-e"></div><b>WEST</b><div class="holes" id="pk-w"></div><button class="link" id="pk-b">내 샷 설정으로</button></div></section>
+<section class="screen sheet" id="pick" hidden><div><div class="bk"><button id="pk-a" aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><h2>연습할 홀</h2></div><b>EAST</b><div class="holes" id="pk-e"></div><b>WEST</b><div class="holes" id="pk-w"></div><button class="link" id="pk-b">내 샷 설정으로</button></div></section>
 <section class="screen sheet" id="course" hidden><div><h2>코스 안내</h2><b>EAST</b><div class="holes" id="co-e"></div><b>WEST</b><div class="holes" id="co-w"></div><button class="link" id="co-b">처음으로</button></div></section>
 <section class="screen sheet" id="info" hidden><div><div id="if-h"><button id="if-p" aria-label="이전 홀">‹</button><h2 id="if-n"></h2><button id="if-x" aria-label="다음 홀">›</button></div><div class="two"><canvas id="if-m" role="img" aria-label="홀 전체 지도"></canvas><div>
  <small>지도의 거리는 그린 중앙까지 남은 거리입니다. 점선은 공략 방향입니다.</small><div id="if-c"></div><table id="if-y"></table><h3>공략</h3><p id="if-t"></p><h3>그린</h3><div id="if-g"><canvas id="if-s" width="220" height="220" role="img" aria-label="그린 경사 지도"></canvas><p><span id="if-gt"></span><br><small>붉은 쪽이 높고 푸른 쪽이 낮습니다. 화살표는 공이 흐르는 방향이고, 경사는 코스 안내문을 바탕으로 만든 근사값입니다.</small></p></div></div></div>
@@ -4546,6 +4546,10 @@ let DEMG=null;function demAt(E,S){if(!DEMG){const u=q=>{const a=new Float32Array
   const n=DEMG[0],m=Math.min(E-n.e,n.e+(n.w-1)*n.x-E,S-n.s,n.s+(n.h-1)*n.y-S),k=clamp(m/220,0,1);return k<=0?at(DEMG[1]):k>=1?at(n):mix(at(DEMG[1]),at(n),k)}
 const wind=(P,x,z)=>{let d=1e9;for(const L of P)for(let i=2;i<L.length;i+=2){const s=segDist([x,z],[L[i-2],L[i-1]],[L[i],L[i+1]]);if(s[0]<d)d=s[0]}return d}; // 길까지 거리
 const FIXH={e1:{side:.24},e4:{tee:[185,.34]}};
+// 포대그린을 낮추는 높이(m). 앞쪽은 40m 앞까지, 옆과 뒤는 60m까지 서서히 원래 땅과 만난다 (사용자 의견)
+const POD={e3:1.8,w1:1.6};
+// 세컨 지점 옆 도로 쪽 언덕 (사용자 의견). sd 1 오른쪽 -1 왼쪽, l 비탈이 시작하고 끝나는 옆거리, s 시작·다 오름·내려가기 시작·끝, up 더 높이는 양(m)
+const BANK={w4:{sd:-1,l:[17,36],s:[165,192,298,320],up:4.2},w7:{sd:1,l:[22,48],s:[115,165,290,325],up:3.5}};
 const dist2=(a,b)=>hyp(a[0]-b[0],a[1]-b[1]);
 const CLIFF={e3:[{dip:2.5,s:381,w:25,up:.8}],e5:[{s0:20,s1:78,dep:6,w:8},{s0:106,s1:196,dep:8,w:13,wall:1}],w4:[{s0:306,s1:396,dep:12,w:14,wall:1,flat:[262,318,.015]}],w5:[{s0:338,s1:400,dep:5,w:8,wall:1,flat:[318,372,.02]}]};
 // 홀별 OB(2)·페널티(1) 지정 (2026-12-30 사용자 의견과 그림). 0이면 홀맵 말뚝 기준 그대로, 물은 언제나 페널티
@@ -4602,6 +4606,12 @@ function loadHole(id){
       for(let j=0;j<N;j++)if(src[j]>=0&&(cls[j]===BUSH||cls[j]===OB)&&sv[j]>f.s0&&sv[j]<f.s1&&lv[j]<50&&H[src[j]]-H[j]>3)rav[j]=1} // 골짜기에 빠지면 페널티 구역
     const q=blur(H,nx,ny,1,1);for(let j=0;j<N;j++)H[j]=mix(H[j],q[j],.6)}
   if(bed)for(let j=0;j<N;j++){const u=hyp((X0+(j%nx+.5)*c-bed[0])/bed[2],(Z0+((j/nx|0)+.5)*c-bed[1])/bed[3])/1.7;if(u<1)H[j]+=1.1*(.5+.5*Math.cos(u*3.1416))}
+  const pod=POD[id]||0,bk=BANK[id];if(pod||bk){const S1=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};let a=0,b=0,k=0;for(let j=0;j<N;j++)if(cls[j]===GREEN){a+=j%nx;b+=j/nx|0;k++}
+    const g=[X0+(a/k+.5)*c,Z0+(b/k+.5)*c],L=[d.t[0],...d.q,g],p=L[L.length-2],q=dist2(p,g),f=[(g[0]-p[0])/q,(g[1]-p[1])/q];
+    for(let j=0;j<N;j++){const x=X0+(j%nx+.5)*c,z=Z0+((j/nx|0)+.5)*c;
+      if(pod){const u=x-g[0],w=z-g[1],r=hyp(u,w),v=(u*f[0]+w*f[1])/(r||1),m=S1(-.2,.6,-v);if(r<62)H[j]-=pod*(1-S1(mix(22,15,m),mix(60,40,m),r))}
+      if(bk&&cls[j]!==WATER){let D=1e9,s=0,l=0,o=0;for(let i=1;i<L.length;i++){const e=[L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]],n=hyp(...e),U=x-L[i-1][0],V=z-L[i-1][1],t=clamp((U*e[0]+V*e[1])/n/n,0,1),r=hyp(U-e[0]*t,V-e[1]*t);if(r<D){D=r;s=o+n*t;l=(V*e[0]-U*e[1])/n}o+=n}
+        l*=bk.sd;if(l>0)H[j]+=bk.up*S1(bk.l[0],bk.l[1],l)*S1(bk.s[0],bk.s[1],s)*(1-S1(bk.s[2],bk.s[3],s))}}}
   const mask=k=>{const m=new Float32Array(N);for(let j=0;j<N;j++)m[j]=cls[j]===k?1:0;return m};
   const comps=k=>{const seen=new Uint8Array(N),o=[];for(let s=0;s<N;s++)if(cls[s]===k&&!seen[s]){const q=[s];seen[s]=1;for(let h=0;h<q.length;h++)for(const e of[-1,1,-nx,nx]){const t=q[h]+e;if(cls[t]===k&&!seen[t]){seen[t]=1;q.push(t)}}o.push(q)}return o};
   const cl=(x,z)=>{const a=Math.floor((x-X0)/c),b=Math.floor((z-Z0)/c);return a<0||b<0||a>=nx||b>=ny?0:cls[b*nx+a]};
@@ -4617,7 +4627,7 @@ function loadHole(id){
   // 그린: 공식 경사 설명대로 면을 만든다
   // 실제 그린 수준으로 맞춘다: 평균 약 1.5~1.9%, 가파른 단도 4% 안팎. 홀마다 다른 모양은 그대로 둔다
   const G0=INFO[id].g;let gk=1;{const s=[];for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)if(cls[y*nx+x]===GREEN){const a=X0+(x+.5)*c-gc[0],b=Z0+(y+.5)*c-gc[1],r=a*Rr[0]+b*Rr[1],f=a*F[0]+b*F[1];s.push(hyp(G0(r+.4,f)-G0(r-.4,f),G0(r,f+.4)-G0(r,f-.4))/.8)}s.sort((a,b)=>a-b);const av=s.reduce((a,b)=>a+b,0)/s.length;gk=Math.min(1,(.0105+av*.17)/av,.041/s[s.length*.95|0])}
-  const G=(r,f)=>G0(r,f)*gk,gb=base(...gc)+.7,gh=(x,z)=>{const a=x-gc[0],b=z-gc[1];return gb+G(a*Rr[0]+b*Rr[1],a*F[0]+b*F[1])};
+  const G=(r,f)=>G0(r,f)*gk,gb=base(...gc)+.7-pod,gh=(x,z)=>{const a=x-gc[0],b=z-gc[1];return gb+G(a*Rr[0]+b*Rr[1],a*F[0]+b*F[1])};
   {const m=mask(GREEN),R1=Math.max(1,Math.round(1.6/c)),near=blur(m,nx,ny,R1,1),wide=blur(m,nx,ny,Math.round(5/c),2);
    for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const j=y*nx+x;if(wide[j]>.002){const t=Math.max(near[j]>.02?1:0,Math.min(1,wide[j]*2.4));H[j]=mix(H[j],gh(X0+(x+.5)*c,Z0+(y+.5)*c),t*t*(3-2*t))}}}
   {const s=blur(mask(SAND),nx,ny,Math.max(1,Math.round(1.2/c)),2);for(let j=0;j<N;j++)if(cls[j]!==GREEN)H[j]-=s[j]*.75}
@@ -5873,7 +5883,7 @@ $('c-l').onclick=()=>club(-1);$('c-x').onclick=cancel;$('c-r').onclick=()=>club(
 const nudge=d=>{if(G&&G.state==='aim'){G.dir+=d*(G.putt?.006:.012);aimChanged()}};$('a-l').onclick=()=>nudge(-1);$('a-r').onclick=()=>nudge(1);
 addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(!$('hud').hidden&&G){const k=e.code;if(k==='Space'||k==='Enter'){if(k==='Enter'&&e.target.matches('button')&&e.target.id!=='go')return;e.preventDefault();if(!e.repeat)press()}else if(k==='Escape')cancel();else if(k==='ArrowLeft')nudge(-1);else if(k==='ArrowRight')nudge(1);else if(k==='ArrowUp'){e.preventDefault();club(-1)}else if(k==='ArrowDown'){e.preventDefault();club(1)}}});
 // ---------- 선수 설정 ----------
-$('st-b').onclick=home;
+$('st-b').onclick=home;$('pk-a').onclick=()=>setup();
 function setup(){show('setup');sync()}
 function sync(){for(const b of document.querySelectorAll('[data-k]')){const v=isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v;b.setAttribute('aria-pressed',b.dataset.k==='shape'?shapeName(P.curve)===b.textContent:P[b.dataset.k]===v)}
   $('p-name').value=P.name;$('p-drv').value=P.drv;$('p-iron').max=Math.min(180,P.drv-20);$('p-iron').value=P.iron;$('p-cur').value=P.curve;$('v-drv').textContent=P.drv+'m';$('v-iron').textContent=P.iron+'m';
