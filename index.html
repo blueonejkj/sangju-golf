@@ -4519,7 +4519,7 @@ w1:{par:4,hc:17,t:"그린까지 오르막. 오른쪽 벙커를 피해 그린 왼
 w2:{par:5,hc:13,t:"페어웨이가 둘로 나뉜 홀. 마지막은 물로 둘러싸인 아일랜드 그린입니다.",gt:"왼쪽에서 오른쪽으로, 가운데를 기준으로 앞뒤 내리막",g:(r,f)=>-.0036*f*f*S(20,8,Math.abs(f))-.020*r},
 w3:{par:4,hc:5,t:"호수를 따라 왼쪽으로 크게 휘는 홀. 비치벙커와 오른쪽 벙커 사이가 안전합니다.",gt:"오른쪽에서 왼쪽으로 흐름, 왼쪽은 오르막",g:(r,f)=>.034*r+.018*f*S(3,-5,r)-.10*B(-7,-5,5,r,f)},
 w4:{par:4,hc:1,t:"블루원 상주 핸디캡 1번. 크리크를 두 번 건너고, 그린까지 오르막이라 한두 클럽 더 잡으세요.",gt:"크고 긴 2단 오르막, 오른쪽이 높음",g:(r,f)=>.66*S(-5,5,f)+.013*r+.006*f+.10*B(-6,8,5,r,f)},
-w5:{par:5,hc:9,t:"왼쪽 벙커를 피해 티샷. 세컨샷은 크리크를 넘겨 그린 왼쪽 앞 벙커 방향으로 치세요.",gt:"오른쪽에서 왼쪽으로 흐르는 오르막",g:(r,f)=>.024*r+.024*f+.11*Math.sin((r-f)/4.6)},
+w5:{par:5,hc:9,t:"왼쪽 벙커를 피해 티샷. 세컨샷은 크리크를 넘겨 그린 왼쪽 앞 벙커 방향으로 치세요.",gt:"오른쪽에서 왼쪽으로 흐르는 오르막",g:(r,f)=>.034*r+.022*f+.11*Math.sin((r-f)/4.6)},
 w6:{par:3,hc:15,t:"억새가 우거진 내리막 파3. 핀 위치에 따라 한두 클럽 덜 잡으세요.",gt:"앞은 좁고 뒤는 넓은 2단",g:(r,f)=>.44*S(-2.5,5.5,f)+.004*f+.0022*r*r*S(2,-4,f)-.05*B(5,8,5,r,f)},
 w7:{par:4,hc:7,t:"가운데 벙커 오른쪽이 세컨샷에 유리합니다. 그린 주변 OB를 조심하세요.",gt:"오른쪽에서 왼쪽으로 흐르고 오른쪽 뒤는 내리막",g:(r,f)=>.031*r-.060*Math.max(0,f-1)*S(0,7,r)},
 w8:{par:3,hc:11,t:"그린 오른쪽 앞의 높은 벙커와 PENALTY AREA를 피해 가운데나 왼쪽을 노리세요.",gt:"전체 오르막, 오른쪽은 내리막",g:(r,f)=>.025*f-.052*Math.max(0,r-2)-.07*B(-6,-5,5,r,f)},
@@ -4555,7 +4555,7 @@ const POD={e3:1.8,w1:1.6};
 // 세컨 지점 옆 도로 쪽 언덕 (사용자 의견). sd 1 오른쪽 -1 왼쪽, l 비탈이 시작하고 끝나는 옆거리, s 시작·다 오름·내려가기 시작·끝, up 더 높이는 양(m)
 // 동6: 그린 100m 앞까지는 완만하다가 턱을 넘어 확 내려간다 / 오른쪽은 잔디 끝에서 바로 떨어진다 [검은 티부터 잰 거리(m)]
 const EDGE6={s:[170,264,314],up:3.2,fall:8,w:15};
-const BANK={w1:[{sd:-1,l:[15,38],s:[150,200,900,901],up:2.6}],w4:[{sd:-1,l:[17,36],s:[165,192,298,320],up:4.2}],w5:[{sd:1,l:[8,38],s:[388,412,505,530],up:3.2}],w8:[{sd:1,l:[26,56],s:[40,75,235,262],up:7}]};
+const BANK={w1:[{sd:-1,l:[15,38],s:[150,200,900,901],up:2.6}],w4:[{sd:-1,l:[17,36],s:[165,192,298,320],up:4.2}],w5:[{sd:1,l:[8,38],s:[388,412,505,530],up:3.2},{sd:1,l:[9,34],s:[505,530,900,901],up:3.8}],w8:[{sd:1,l:[26,56],s:[40,75,235,262],up:7}]};
 // 가로 단면을 정해 주는 홀 (드론 영상, 현장 의견): 서7은 오른쪽이 높은 평지, 가운데부터 왼쪽으로 떨어져 다시 평평
 const PROF={w2:{s:[150,190,300,326],r:[-34,34,-5],e:[-201,-200,2.5],l:[900,901,0],m:[900,901,0]},w7:{s:[118,160,314,336],r:[5,14,1.6],e:[34,46,1],l:[-5,6,-2.6],m:[21,38,-3.4]}};
 // 움푹한 곳 [x, z, 반지름, 깊이, 풀 무성함]: 서4 그린 오른쪽 벙커 아래 그라스 벙커, 서3 150m 안쪽 오른쪽 러프
@@ -6274,4 +6274,4 @@ if(location.search.includes('dev'))self.__3=()=>({H,G,P,cam,get TOUR(){return TO
 // 18홀 전체를 연다 (2026-12-30). 한 홀만 열려면 PLAY=['e2']처럼 넣는다
 
 if(/[?&]dev/.test(location.search))window.__t={finish,get G(){return G},get H(){return H},P,loadHole,fly,roll,shotOf,setupShot,startRound,press,strike,settle,cam,clubDist,carryFor,beginPlay,COURSE,INFO,dist,sculpt,lose(){gl.getExtension('WEBGL_lose_context').loseContext()},alive(){if(!SC||gl.isContextLost())return null;const p=new Uint8Array(4),o=[];drawScene(CAM,cvs.width,cvs.height,1,0);for(let i=1;i<6;i++){gl.readPixels(cvs.width*i/6|0,cvs.height*.4|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,p);o.push([...p].slice(0,3).join())}return[cvs.width,cvs.height,...o].join(' ')},settle,openHole,gauge,gaugeImp};
-}</script><script>{const V="9df23ac424a8",c=async()=>{try{const t=document.getElementById("title");if(!t||t.hidden)return;const v=(await(await fetch("v.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===V||sessionStorage.getItem("up")===v)return;sessionStorage.setItem("up",v);await(await fetch(location.pathname,{cache:"reload"})).blob();if(!t.hidden)location.reload()}catch(e){}};if(location.protocol.startsWith("http")){addEventListener("load",c);document.addEventListener("visibilitychange",()=>document.hidden||c())}}</script></body></html>
+}</script><script>{const V="386839e507b2",c=async()=>{try{const t=document.getElementById("title");if(!t||t.hidden)return;const v=(await(await fetch("v.txt?"+Date.now(),{cache:"no-store"})).text()).trim();if(!/^[0-9a-f]{12}$/.test(v)||v===V||sessionStorage.getItem("up")===v)return;sessionStorage.setItem("up",v);await(await fetch(location.pathname,{cache:"reload"})).blob();if(!t.hidden)location.reload()}catch(e){}};if(location.protocol.startsWith("http")){addEventListener("load",c);document.addEventListener("visibilitychange",()=>document.hidden||c())}}</script></body></html>
