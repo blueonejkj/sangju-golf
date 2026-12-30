@@ -5517,7 +5517,7 @@ function drawScene(cam,w,H,t,grid,gf){
   flagStep(h,cam,ty,H);if(!GS)U.FO.value.x=U.FO.value.z=1e6;
   M3D.bal.visible=!!BALL;M3D.tee.visible=!!(BALL&&BALL.tee);if(BALL){const u=BALUU;u.CR.value.set(...BALL.p,BALL.r);u.RM.value.fromArray(BALL.m);u.IN.value=BALL.in;if(BALL.tee){CYLM[1].uu.CR.value.set(BALL.p[0],BALL.p[1]-BALL.r-.036,BALL.p[2],1);CYLM[1].uu.CS.value.set(.0055,.040,.0055)}}
   // 셰이더가 뒤에서 다 만들어진 다음에 첫 그림을 그린다(그 전에 그리면 처음 켤 때 화면이 몇 초 굳는다)
-  if(RDY<2){if(!RDY){RDY=1;const me=R3,ok=()=>{if(me===R3)RDY=2};shWarm().then(ok,ok)}return}
+  if(RDY<2){if(!RDY){RDY=1;if(!Object.keys(HUM).length)human(P.sex==='f'?'f':'m');/* 그래픽이 끊겼다 살아난 뒤에도 선수를 다시 만든다 */const me=R3,ok=()=>{if(me===R3)RDY=2};shWarm().then(ok,ok)}return}
   R3.toneMappingExposure=LX.exp*(LX.e||1);if(XML)XML.uniforms.H.value=H/ty/2;R3.render(SN,C3);post(w,H,h);
   // 첫 화면이 떠 있는 동안 선수·잔디·공의 셰이더를 준비해 티샷 때 멈추지 않게 한다
   if(!WU&&!GS&&MESH.k2&&Object.values(HUM).some(q=>q.rdy)){WU=1;const me=R3;R3.compileAsync(SN,C3).then(()=>{if(me===R3)WU=2},()=>{})}
@@ -5747,7 +5747,7 @@ function frame(now){
   o2.setTransform(dpr,0,0,dpr,0,0);o2.clearRect(0,0,W,Hh);
   if(TOUR||!g||!g.pos||g.state==='intro'||g.state==='done'&&!$('card').hidden){ // 드론 비행
     const L=[H.d.t[P.tee],...H.way,H.pin];let len=0;for(let i=1;i<L.length;i++)len+=dist(L[i-1],L[i]);const at=d=>{d=clamp(d,0,len);for(let i=1;i<L.length;i++){const l=dist(L[i-1],L[i]);if(d<=l||i===L.length-1){const k=Math.min(1,d/l);return[mix(L[i-1][0],L[i][0],k),mix(L[i-1][1],L[i][1],k)]}d-=l}};
-    if(TOUR)TOUR.t+=dt;else if(g)g.it+=dt;else titleT+=dt;const T=TOUR?TOUR.t:g?g.it:titleT,dur=TOUR?14:g?9:22;if(TOUR&&T>dur+1.5){endTour();return}let u=calm?.35:g||TOUR?Math.min(1,T/dur):(T/dur)%1;u=u*u*(3-2*u);const d=-10+u*(len-28),s1=at(d),s2=at(d+45),dx=s2[0]-s1[0],dz=s2[1]-s1[1],l=hyp(dx,dz)||1;const e0=d<0?[s1[0]+dx/l*d,s1[1]+dz/l*d]:s1,y=Math.max(H.ext(...e0),H.ext(e0[0]+dx/l*20,e0[1]+dz/l*20))+(TOUR?20:g?7:15)+Math.sin(u*3.1)*13+(u>.85?(u-.85)*40:0);
+    if(TOUR)TOUR.t+=dt;else if(g)g.it+=dt;else titleT+=dt;const T=TOUR?TOUR.t:g?g.it:titleT,dur=TOUR?14:g?9:22;if(TOUR&&T>dur+1.5){endTour();return}let u=calm&&!TOUR?.35:g||TOUR?Math.min(1,T/dur):(T/dur)%1;u=u*u*(3-2*u);const d=-10+u*(len-28),s1=at(d),s2=at(d+45),dx=s2[0]-s1[0],dz=s2[1]-s1[1],l=hyp(dx,dz)||1;const e0=d<0?[s1[0]+dx/l*d,s1[1]+dz/l*d]:s1,y=Math.max(H.ext(...e0),H.ext(e0[0]+dx/l*20,e0[1]+dz/l*20))+(TOUR?20:g?7:15)+Math.sin(u*3.1)*13+(u>.85?(u-.85)*40:0);
     const w={e:[e0[0],y,e0[1]],a:[e0[0]+dx/l*60,H.ext(e0[0]+dx/l*60,e0[1]+dz/l*60)+3,e0[1]+dz/l*60]},k=T<=.12?1:1-Math.exp(-dt*2.2);for(const q of['e','a'])for(let i=0;i<3;i++)cam[q][i]=mix(cam[q][i],w[q][i],k);BALL=null;draw(t);leaves(o2,t,dt);return}
   let ball=[g.pos[0],H.hgt(...g.pos),g.pos[1]];
   if(g.state==='fly'){const p=g.path.p,n=g.putt?Math.floor(g.fi=(g.fi||0)+dt*60*(p.near!==undefined&&g.fi>p.near-14?.72:1.15)):Math.floor((now-g.pt)/1000*81),i=Math.min(n,p.length-1);ball=p[Math.max(0,i)]||ball;if(!g.putt&&i<p.length-1&&i>=0){const q=p[i+1],u=clamp((now-g.pt)/1000*81-i,0,1);ball=[0,1,2].map(d=>mix(ball[d],q[d],u))}g.cur=ball;if(swing<1.5)swing=Math.min(1.5,swing+dt*(g.putt?.9:1.18*(1-.55*clamp((swing-1.3)/.2,0,1))));if(p.hits)for(const q of p.hits)if(!q.s&&i>=q[0]){q.s=1;snd('clk',.35+.65*q[1])}
