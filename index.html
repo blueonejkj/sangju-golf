@@ -5093,11 +5093,11 @@ function poseB(ph,ck,act,t){const S=POSE,putt=ck===2,win=act==='win',sad=act==='
   // 발
   for(const s of[1,-1]){const o=s>0?19:23,K=S.heel,yf=s>0?.22:act?-.22:mix(-.12,.62,clamp(K/1.22,0,1)),ro=s<0&&!act?K*.42:0,wd=win?.275:act?.236:putt?.20:.236,ft=[act?0:-.185,0,wd*s+(s<0?.03*K:0)],D=Fr(v3.n([Math.sin(ro)*Math.cos(yf),Math.cos(ro),Math.sin(ro)*Math.sin(yf)]),[Math.cos(yf),0,Math.sin(yf)]),b=[.09,0,.236*s];set(o,b,v3.a(ft,[.09*Math.cos(yf),hop,.09*Math.sin(yf)]),D)}
   return out}
-// ---------- 깃대와 깃발: 실제 코스 사진의 모양(빨강·흰색·검정 띠, 가운데 분홍·남색 원통, 하늘색 깃발)을 3D로 ----------
+// ---------- 깃대와 깃발: 실제 코스 사진의 모양(빨강·흰색·검정 띠, 가운데 분홍·남색 원통, 흰 깃발에 파란 로고)을 3D로 ----------
 const FLU={FT:{value:null},FF:{value:0},CR:{value:new THREE.Vector4},CS:{value:new THREE.Vector3},FS:{value:new THREE.Vector2}};let FLM;
-function flagTex(){const c=document.createElement('canvas');c.width=1024;c.height=692;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,692);g.addColorStop(0,'#2fb0ea');g.addColorStop(1,'#1d93d6');x.fillStyle=g;x.fillRect(0,0,1024,692);
-  x.drawImage(logoCanvas(360,'#ffffff',1),346,62,350,350);const w=logoCanvas(1600,'#ffffff',0),f=375/1200;x.drawImage(w,1600*f,0,1600*(1-f),w.height,212,418,620,620*w.height/(1600*(1-f)));
-  x.strokeStyle='#ffffff55';x.lineWidth=2.5;x.setLineDash([9,6]);x.strokeRect(16,16,992,660);x.strokeStyle='#0d5f9a55';x.setLineDash([]);x.lineWidth=5;x.strokeRect(26,26,972,640);return picT(c,0,0)}
+function flagTex(){const c=document.createElement('canvas');c.width=1024;c.height=692;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,692);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#f3f6fa');x.fillStyle=g;x.fillRect(0,0,1024,692);
+  x.drawImage(logoCanvas(360,'#0b4f9e',1),346,62,350,350);const w=logoCanvas(1600,'#0b4f9e',0),f=375/1200;x.drawImage(w,1600*f,0,1600*(1-f),w.height,212,418,620,620*w.height/(1600*(1-f)));
+  x.strokeStyle='#0b4f9e40';x.lineWidth=2.5;x.setLineDash([9,6]);x.strokeRect(16,16,992,660);x.strokeStyle='#0b4f9e30';x.setLineDash([]);x.lineWidth=5;x.strokeRect(26,26,972,640);return picT(c,0,0)}
 function flagInit(){const V=[[0,-.13],[.0105,-.13],[.0105,1.25],[.040,1.253],[.050,1.263],[.050,1.422],[.0455,1.428],[.0455,1.438],[.050,1.444],[.050,1.588],[.040,1.598],[.0100,1.601],[.0085,2.338],[.0125,2.341],[.0150,2.352],[.0110,2.364],[0,2.368]],P=[],N=[],I=[],m=20;
   for(let i=0;i<V.length-1;i++){const[a,b]=[V[i],V[i+1]],l=hyp(b[0]-a[0],b[1]-a[1]),nr=(b[1]-a[1])/l,ny=-(b[0]-a[0])/l,o=P.length/3;for(const q of[a,b])for(let j=0;j<=m;j++){const t=j/m*6.28319,C=Math.cos(t),S=Math.sin(t);P.push(q[0]*C,q[1],q[0]*S);N.push(nr*C,ny,nr*S)}for(let j=0;j<m;j++){const p=o+j,r=p+m+1;I.push(p,r,p+1,p+1,r,r+1)}}
   FLU.FT.value=flagTex();
